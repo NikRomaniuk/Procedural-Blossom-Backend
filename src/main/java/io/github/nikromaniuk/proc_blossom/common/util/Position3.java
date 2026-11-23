@@ -1,10 +1,17 @@
 package io.github.nikromaniuk.proc_blossom.common.util;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+
 import java.util.Objects;
 
 // NOTE: After JDK28 out -> value record
-public record Position3(double x, double y, double z)
-{
+@Embeddable
+public record Position3(
+        @Column(name = "pos_x", nullable = false) double x,
+        @Column(name = "pos_y", nullable = false) double y,
+        @Column(name = "pos_z", nullable = false) double z
+) {
     public static final Position3 ZERO = new Position3(0.0, 0.0, 0.0);
 
     // ============
@@ -65,7 +72,6 @@ public record Position3(double x, double y, double z)
     {
         return Math.sqrt(distanceSquaredTo(other));
     }
-
 
     // ==============
     // HELPER METHODS
