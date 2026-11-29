@@ -21,6 +21,14 @@ public class Plant
         this.user = user;
     }
 
+    public Plant()
+    {
+        this.id = null;
+        this.growthVector = Vector3.ZERO;
+        this.initialGrowthEnergy = 0.0;
+        this.user = null;
+    }
+
     public void setGrowthVector(Vector3 growthVector)
     {
         this.growthVector = growthVector != null ? growthVector : Vector3.ZERO;
