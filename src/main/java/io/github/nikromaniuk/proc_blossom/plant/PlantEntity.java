@@ -12,14 +12,11 @@ import lombok.Setter;
 public class PlantEntity
 {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Embedded
-    @Column(name = "growth_vector", nullable = false)
     private Vector3 growthVector = Vector3.ZERO;
 
-    @Column(name = "initial_growth_energy", nullable = false)
     private double initialGrowthEnergy = 0d;
 
     @ManyToOne
