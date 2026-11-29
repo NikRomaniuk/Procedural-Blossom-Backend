@@ -1,6 +1,8 @@
 package io.github.nikromaniuk.proc_blossom.plant;
 
 import io.github.nikromaniuk.proc_blossom.plant.dto.PlantCreateDto;
+import io.github.nikromaniuk.proc_blossom.plant.dto.PlantRandomCreateDto;
+import io.github.nikromaniuk.proc_blossom.plant.dto.PlantRandomResponseDto;
 import io.github.nikromaniuk.proc_blossom.plant.dto.PlantResponseDto;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -32,5 +34,13 @@ public class PlantController
         service.createPlant(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body("Plant created successfully");
+    }
+
+    @PostMapping("/create/random")
+    public ResponseEntity<String> createPlantRandom(@Valid @RequestBody PlantRandomCreateDto request)
+    {
+        PlantRandomResponseDto result = service.createPlantRandom(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(result.toSummaryMessage());
     }
 }
