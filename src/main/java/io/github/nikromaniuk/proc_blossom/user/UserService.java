@@ -32,8 +32,6 @@ public class UserService
 
     public List<UserResponseDto> getAllUsers()
     {
-        List<UserEntity> userEntities = userRepository.findAll();
-
         return userRepository.findAll().stream()
                 .map(userPersistenceMapper::toDomain)
                 .map(userWebMapper::toResponse)
