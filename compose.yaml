@@ -4,8 +4,6 @@ services:
     image: mysql:8.0
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE:-proc_blossom_db}
-      MYSQL_USER: ${MYSQL_USER:-proc_blossom_dev}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
     ports:
       - "3306:3306"
@@ -31,8 +29,7 @@ services:
       SPRING_SECURITY_USER_ROLES: ${SPRING_SECURITY_USER_ROLES:-DEV}
 
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE:-proc_blossom_db}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-proc_blossom_dev}
-      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
     depends_on:
       db:
         condition: service_healthy
