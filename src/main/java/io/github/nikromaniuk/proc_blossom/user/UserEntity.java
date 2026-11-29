@@ -1,6 +1,8 @@
 package io.github.nikromaniuk.proc_blossom.user;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,15 +12,9 @@ import lombok.Setter;
 public class UserEntity
 {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-increment
     private Long id;
 
-    @Column(name = "name")
     private String name;
-
-    @Column(name = "email", nullable = false, unique = true, length = 254) // 256 Excluding "<" ... ">"
     private String email;
-
-    @Column(name = "password", nullable = false)
     private String password;
 }
