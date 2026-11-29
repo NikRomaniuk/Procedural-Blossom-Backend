@@ -18,13 +18,13 @@ public record PlantCreateDto(
 
 /*
 {
-  "userId": 1,
-  "growthVector":
-  {
-    "x": 0.0,
-    "y": 1.0,
-    "z": 0.2
-  },
-  "initialGrowthEnergy": 10.0
+    "userId": 1,
+    "growthVector":
+    {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.2
+    },
+    "initialGrowthEnergy": 10.0
 }
 */
