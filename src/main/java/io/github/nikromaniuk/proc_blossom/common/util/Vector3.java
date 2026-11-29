@@ -1,16 +1,12 @@
 package io.github.nikromaniuk.proc_blossom.common.util;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
-
 import java.util.Objects;
 
 // NOTE: After JDK28 out -> value record
-@Embeddable
 public record Vector3(
-        @Column(name = "vec_x", nullable = false) double x,
-        @Column(name = "vec_y", nullable = false) double y,
-        @Column(name = "vec_z", nullable = false) double z
+        double x,
+        double y,
+        double z
 ) {
     public static final Vector3 ZERO = new Vector3(0.0, 0.0, 0.0);
 
