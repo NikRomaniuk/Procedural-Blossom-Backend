@@ -9,10 +9,12 @@ import io.github.nikromaniuk.proc_blossom.node.mappers.NodePersistenceMapper;
 import io.github.nikromaniuk.proc_blossom.node.persistence.NodeEntity;
 import io.github.nikromaniuk.proc_blossom.node.persistence.NodeRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class LinkService
 {
     private final LinkRepository linkRepository;
@@ -43,26 +45,30 @@ public class LinkService
                 .toList();
     }
 
-    public void createLink(LinkCreateDto dto)
+    @Transactional
+    public LinkEntity createLink(LinkCreateDto createDto)
     {
-        if (dto == null) { return; }
+        if (createDto == null)
+        {
+            throw new IllegalArgumentException("Create DTO must not be null");
+        }
 
-        if (dto.connectedFromId().equals(dto.connectedToId()))
+        if (createDto.connectedFromId().equals(createDto.connectedToId()))
         {
             throw new RuntimeException("A node cannot be connected to itself");
         }
 
-        NodeEntity connectedFromEntity = getNodeEntityById(dto.connectedFromId());
-        NodeEntity connectedToEntity = getNodeEntityById(dto.connectedToId());
+        NodeEntity connectedFromEntity = getNodeEntityById(createDto.connectedFromId());
+        NodeEntity connectedToEntity = getNodeEntityById(createDto.connectedToId());
 
         AbstractNode connectedFrom = nodePersistenceMapper.toDomain(connectedFromEntity);
         AbstractNode connectedTo = nodePersistenceMapper.toDomain(connectedToEntity);
 
-        Link link = linkWebMapper.toDomain(connectedFrom, connectedTo, dto.controlPointCount());
+        Link link = linkWebMapper.toDomain(connectedFrom, connectedTo, createDto.controlPointCount());
 
         LinkEntity linkEntity = linkPersistenceMapper.toEntity(link, connectedToEntity, connectedFromEntity);
 
-        linkRepository.save(linkEntity);
+        return linkRepository.save(linkEntity);
     }
 
     public Link getLinkById(Long id)
