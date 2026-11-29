@@ -14,22 +14,17 @@ import lombok.Setter;
 public class NodeEntity
 {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "type", nullable = false)
-    private NodeType type =  NodeType.SEED;
+    private NodeType type = NodeType.SEED;
 
     @Embedded
-    @Column(name = "position", nullable = false)
     private Position3 position = Position3.ZERO;
 
     @Embedded
-    @Column(name = "growth_vector", nullable = false)
     private Vector3 growthVector = Vector3.ZERO;
 
-    @Column(name = "radius", nullable = false)
     private double radius = 0d;
 
     @ManyToOne
