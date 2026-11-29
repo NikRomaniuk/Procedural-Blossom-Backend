@@ -1,50 +1,34 @@
 package io.github.nikromaniuk.proc_blossom.node.mappers;
 
-
-import io.github.nikromaniuk.proc_blossom.common.util.Position3;
-import io.github.nikromaniuk.proc_blossom.common.util.Vector3;
+import io.github.nikromaniuk.proc_blossom.node.NodeFactory;
 import io.github.nikromaniuk.proc_blossom.node.NodeType;
 import io.github.nikromaniuk.proc_blossom.node.domain.*;
 import io.github.nikromaniuk.proc_blossom.node.persistence.NodeEntity;
-import org.mapstruct.InheritInverseConfiguration;
+import io.github.nikromaniuk.proc_blossom.plant.mappers.PlantPersistenceMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.ObjectFactory;
+import org.mapstruct.Named;
 
-import java.util.Objects;
-
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = { NodeFactory.class,
+                                            PlantPersistenceMapper.class})
 public interface NodePersistenceMapper
 {
     AbstractNode toDomain(NodeEntity entity);
 
-    @InheritInverseConfiguration(name = "toDomain")
+    @Named("toEntity")
+    @Mapping(target = "plant", qualifiedByName = "toEntity")
     @Mapping(target = "type", expression = "java(resolveNodeType(domain))")
     NodeEntity toEntity(AbstractNode domain);
+
+    @Named("toNewEntity")
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "plant", qualifiedByName = "toEntity")
+    @Mapping(target = "type", expression = "java(resolveNodeType(domain))")
+    NodeEntity toNewEntity(AbstractNode domain);
 
     // ==============
     // HELPER METHODS
     // ==============
-
-    @ObjectFactory
-    default AbstractNode createNode(NodeEntity entity)
-    {
-        if (entity == null) { return null; }
-
-        Long id = entity.getId();
-        NodeType type = entity.getType();
-        Position3 position = entity.getPosition();
-        Vector3 growthVector = entity.getGrowthVector();
-        double radius = entity.getRadius();
-
-        return switch (type)
-        {
-            case SEED       -> new SeedNode(id, position, growthVector, radius);
-            case REGULAR    -> new RegularNode(id, position, growthVector, radius);
-            case FLOWER     -> new FlowerNode(id, position, growthVector, radius);
-            case FRUIT      -> new FruitNode(id, position, growthVector, radius);
-        };
-    }
 
     default NodeType resolveNodeType(AbstractNode domain)
     {
