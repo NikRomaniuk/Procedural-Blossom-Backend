@@ -58,7 +58,7 @@ public class LinkService
         AbstractNode connectedFrom = nodePersistenceMapper.toDomain(connectedFromEntity);
         AbstractNode connectedTo = nodePersistenceMapper.toDomain(connectedToEntity);
 
-        Link link = linkWebMapper.toDomain(connectedFrom, connectedTo);
+        Link link = linkWebMapper.toDomain(connectedFrom, connectedTo, dto.controlPointCount());
 
         LinkEntity linkEntity = linkPersistenceMapper.toEntity(link, connectedToEntity, connectedFromEntity);
 

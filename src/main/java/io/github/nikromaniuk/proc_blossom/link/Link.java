@@ -10,11 +10,16 @@ public class Link
     private Long id;
     private AbstractNode connectedTo;
     private AbstractNode connectedFrom;
+    private int controlPointCount;
 
-    public Link(Long id, AbstractNode connectedTo, AbstractNode connectedFrom)
-    {
+    public Link(Long id,
+                AbstractNode connectedTo,
+                AbstractNode connectedFrom,
+                int controlPointCount
+    ) {
         this.id = id;
         this.connectedTo = connectedTo;
         this.connectedFrom = connectedFrom;
+        this.controlPointCount = controlPointCount;
     }
 }

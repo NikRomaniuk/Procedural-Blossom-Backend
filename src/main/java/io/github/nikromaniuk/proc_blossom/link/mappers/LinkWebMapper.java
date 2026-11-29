@@ -13,7 +13,8 @@ public interface LinkWebMapper
     @Mapping(target = "id", ignore = true)
     @Mapping(source = "toNode", target = "connectedTo")
     @Mapping(source = "fromNode", target = "connectedFrom")
-    Link toDomain(AbstractNode fromNode, AbstractNode toNode);
+    @Mapping(source = "controlPointCount", target = "controlPointCount")
+    Link toDomain(AbstractNode fromNode, AbstractNode toNode, Integer controlPointCount);
 
     LinkResponseDto toResponse(Link domain);
 }
