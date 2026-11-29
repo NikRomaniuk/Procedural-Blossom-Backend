@@ -33,20 +33,9 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE:-proc_blossom_db}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-proc_blossom_dev}
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
-
-      APP_CORS_ALLOWED_ORIGINS: ${FRONTEND_ORIGINS:?set FRONTEND_ORIGINS in .env}
     depends_on:
       db:
         condition: service_healthy
-
-  frontend:
-    image: proc-blossom-frontend
-    build:
-      context: ${FRONTEND_DIR:?set FRONTEND_DIR in .env}
-    ports:
-      - "${FRONTEND_PORT:?set FRONTEND_PORT in .env}:80"
-    depends_on:
-      - backend
 
 volumes:
   db_data:
